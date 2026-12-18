@@ -1,0 +1,30 @@
+{
+  agents: {
+    defaults: {
+      model: { primary: "peyman/peymanlm-1b" },
+      models: { "peyman/peymanlm-1b": { alias: "PeymanLM" } },
+      timeoutSeconds: 180
+    }
+  },
+  models: {
+    mode: "merge",
+    providers: {
+      peyman: {
+        baseUrl: "REPLACE_WITH_COLAB_TUNNEL/v1",
+        apiKey: "REPLACE_WITH_TEMPORARY_KEY",
+        api: "openai-completions",
+        timeoutSeconds: 180,
+        models: [{
+          id: "peymanlm-1b",
+          name: "PeymanLM 1B (experimental)",
+          reasoning: false,
+          input: ["text"],
+          cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+          contextWindow: 16384,
+          maxTokens: 96,
+          compat: { requiresStringContent: true, strictMessageKeys: true, supportsReasoningEffort: false }
+        }]
+      }
+    }
+  }
+}

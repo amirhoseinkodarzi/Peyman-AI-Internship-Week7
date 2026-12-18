@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+openclaw.json
+auth-profiles.json
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+checkpoints/
+
+# Private files
+evidence/
+openclaw-home/
+.openclaw/
+tmp/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
